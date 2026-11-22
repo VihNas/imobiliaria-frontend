@@ -3,27 +3,27 @@ import http from './api'
 class ClienteDataService {
     //lista os clientes
     getAll(params) {
-        return http.get('/clientes', { params })
+        return http.get('/cliente', { params })
     }
 
     //busca um cliente pelo id
     get(id) {
-        return http.get(`/clientes/${id}`)
+        return http.get(`/cliente/${id}`)
     }
 
     //cadastra um cliente novo
     create(data) {
-        return http.post('/clientes', data)
+        return http.post('/cliente', data)
     }
 
     //atualiza um cliente
     update(id, data) {
-        return http.put(`/clientes/${id}`, data)
+        return http.put(`/cliente/${id}`, data)
     }
 
     //exclui um cliente
     delete(id) {
-        return http.delete(`/clientes/${id}`)
+        return http.delete(`/cliente/${id}`)
     }
 }
 

@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const apiClient = axios.create({
-    baseURL: 'http://localhost:8081/api',
+    baseURL: process.env.VUE_APP_API_URL || 'http://localhost:8080/v1',
     headers: {
         'Content-Type': 'application/json',
         'Accept': 'application/json',

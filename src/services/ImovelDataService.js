@@ -2,23 +2,23 @@ import http from './api'
 
 class ImovelDataService {
     getAll(params) {
-        return http.get('/imoveis', { params })
+        return http.get('/imovel', { params })
     }
 
     get(id) {
-        return http.get(`/imoveis/${id}`)
+        return http.get(`/imovel/${id}`)
     }
 
     create(data) {
-        return http.post('/imoveis', data)
+        return http.post('/imovel', data)
     }
 
     update(id, data) {
-        return http.put(`/imoveis/${id}`, data)
+        return http.put(`/imovel/${id}`, data)
     }
 
     delete(id) {
-        return http.delete(`/imoveis/${id}`)
+        return http.delete(`/imovel/${id}`)
     }
 }
 

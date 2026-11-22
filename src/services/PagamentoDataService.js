@@ -2,23 +2,27 @@ import http from './api'
 
 class PagamentoDataService {
     getAll(params) {
-        return http.get('/pagamentos', { params })
+        return http.get('/pagamento', { params })
     }
 
     get(id) {
-        return http.get(`/pagamentos/${id}`)
+        return http.get(`/pagamento/${id}`)
     }
 
     create(data) {
-        return http.post('/pagamentos', data)
+        return http.post('/pagamento', data)
     }
 
     update(id, data) {
-        return http.put(`/pagamentos/${id}`, data)
+        return http.put(`/pagamento/${id}`, data)
     }
 
     delete(id) {
-        return http.delete(`/pagamentos/${id}`)
+        return http.delete(`/pagamento/${id}`)
+    }
+
+    registrar(id) {
+        return http.put(`/pagamento/${id}/registrar`)
     }
 }
 
