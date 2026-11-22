@@ -36,9 +36,19 @@
         <td class="d-none d-sm-table-cell">{{ tipoTexto(cliente.tipoPessoa) }}</td>
         <td class="d-none d-sm-table-cell">{{ cliente.telefone }}</td>
         <td class="text-right">
-
-          <v-btn icon="mdi-pencil" size="small" variant="text" color="purple" />
-          <v-btn icon="mdi-delete" size="small" variant="text" color="red" />
+          <v-btn
+              icon="mdi-pencil"
+              size="small"
+              variant="text"
+              color="purple"
+          />
+          <v-btn
+              icon="mdi-delete"
+              size="small"
+              variant="text"
+              color="red"
+              @click="pedirExclusao(cliente)"
+          />
         </td>
       </tr>
       </tbody>
@@ -51,14 +61,32 @@
         class="mt-4"
         @update:model-value="carregarClientes"
     />
+
+    <!-- modal de confirmação de exclusão -->
+    <ConfirmDialog
+        v-model="exibirConfirmar"
+        titulo="Excluir cliente"
+        :mensagem="'Deseja excluir o cliente ' + (clienteSelecionado ? clienteSelecionado.name : '') + '?'"
+        @confirmar="excluirCliente"
+    />
+
+    <!-- aviso de sucesso ou erro -->
+    <v-snackbar v-model="snackbar" :color="snackbarColor" :timeout="4000">
+      {{ mensagem }}
+      <template #actions>
+        <v-btn variant="text" @click="snackbar = false">Fechar</v-btn>
+      </template>
+    </v-snackbar>
   </div>
 </template>
 
 <script>
 import ClienteDataService from '@/services/ClienteDataService'
+import ConfirmDialog from '@/components/ConfirmDialog.vue'
 
 export default {
   name: 'ClientesView',
+  components: { ConfirmDialog },
 
   data() {
     return {
@@ -68,6 +96,11 @@ export default {
       currentPage: 1,
       totalPages: 1,
       pageSize: 10,
+      exibirConfirmar: false,
+      clienteSelecionado: null,
+      snackbar: false,
+      mensagem: '',
+      snackbarColor: 'success',
     }
   },
 
@@ -83,7 +116,7 @@ export default {
 
       ClienteDataService.getAll(params)
           .then(response => {
-            this.clientes = response.data.content
+            this.clientes= response.data.content
             this.totalPages = response.data.totalPages
           })
           .catch(error => {
@@ -93,6 +126,36 @@ export default {
           .finally(() => {
             this.loading = false
           })
+    },
+
+    //abre modal guardando qual cliente foi escolhido
+    pedirExclusao(cliente) {
+      this.clienteSelecionado = cliente
+      this.exibirConfirmar = true
+    },
+
+    excluirCliente() {
+      ClienteDataService.delete(this.clienteSelecionado.id)
+          .then(() => {
+            this.mostrarMensagem('Cliente excluído com sucesso!', 'success')
+            //se apagou o último da página, volta uma página
+            if (this.clientes.length === 1 && this.currentPage > 1) {
+              this.currentPage--
+            }
+            this.carregarClientes()
+          })
+          .catch(error => {
+            //os erros da API vêm em message ou em detail
+            const dados = error.response && error.response.data
+            const texto = (dados && (dados.message || dados.detail)) || 'Não foi possível excluir o cliente.'
+            this.mostrarMensagem(texto, 'error')
+          })
+    },
+
+    mostrarMensagem(texto, cor) {
+      this.mensagem = texto
+      this.snackbarColor = cor
+      this.snackbar = true
     },
 
     tipoTexto(tipo) {
