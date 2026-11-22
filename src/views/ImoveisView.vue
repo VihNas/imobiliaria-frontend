@@ -5,6 +5,12 @@
       Imóveis
     </h2>
 
+    <div class="text-right mb-4">
+      <v-btn color="#6B7560" prepend-icon="mdi-plus" to="/imoveis/novo">
+        Novo imóvel
+      </v-btn>
+    </div>
+
     <v-progress-linear v-if="loading" indeterminate color="#6B7560" />
     <v-alert v-if="erro" type="error" variant="tonal" class="mb-4">
       {{ erro }}
@@ -49,6 +55,7 @@
               size="small"
               variant="text"
               color="purple"
+              :to="'/imoveis/' +imovel.id"
           />
           <v-btn
               icon="mdi-delete"
