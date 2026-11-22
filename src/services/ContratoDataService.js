@@ -10,7 +10,7 @@ class ContratoDataService {
     }
 
     create(data) {
-        return http.post('/contratos', data)
+        return http.post('/contrato', data)
     }
 
     update(id, data) {
