@@ -32,6 +32,20 @@ const routes = [
     name: 'pagamentos',
     component: () => import('../views/PagamentosView.vue'),
   },
+
+  // cadastrar cliente novo
+  {
+    path: '/clientes/novo',
+    name: 'cliente-novo',
+    component: () => import('../views/ClienteEditView.vue'),
+  },
+
+  // editar cliente usando o id
+  {
+    path: '/clientes/:id',
+    name: 'cliente-edit',
+    component: () => import('../views/ClienteEditView.vue'),
+  },
 ]
 
 const router = createRouter({
