@@ -74,6 +74,20 @@ const routes = [
     name: 'contrato-edit',
     component: () => import('../views/ContratoEditView.vue'),
   },
+
+  // cadastrar pagamento novo
+  {
+    path: '/pagamentos/novo',
+    name: 'pagamento-novo',
+    component: () => import('../views/PagamentoEditView.vue'),
+  },
+
+  //editar pagamento usando o id
+  {
+    path: '/pagamentos/:id',
+    name: 'pagamento-edit',
+    component: () =>import('../views/PagamentoEditView.vue'),
+  },
 ]
 
 const router = createRouter({
