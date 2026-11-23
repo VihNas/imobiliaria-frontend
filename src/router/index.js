@@ -60,6 +60,20 @@ const routes = [
     name: 'imovel-edit',
     component: () => import('../views/ImovelEditView.vue'),
   },
+
+  // cadastrar contrato novo
+  {
+    path: '/contratos/novo',
+    name: 'contrato-novo',
+    component: () => import('../views/ContratoEditView.vue'),
+  },
+
+  // editar contrato usando o id
+  {
+    path: '/contratos/:id',
+    name: 'contrato-edit',
+    component: () => import('../views/ContratoEditView.vue'),
+  },
 ]
 
 const router = createRouter({

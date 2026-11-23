@@ -5,6 +5,12 @@
       Contratos
     </h2>
 
+    <div class="text-right mb-4">
+      <v-btn color="#6B7560" prepend-icon="mdi-plus" to="/contratos/novo">
+        Novo contrato
+      </v-btn>
+    </div>
+
     <v-progress-linear v-if="loading" indeterminate color="#6B7560" />
     <v-alert v-if="erro" type="error" variant="tonal" class="mb-4">
       {{ erro }}
@@ -51,6 +57,7 @@
               variant="text"
               color="purple"
               :disabled="contrato.status !== 'ATIVO'"
+              :to="'/contratos/' + contrato.id"
           />
           <v-btn
               v-if="contrato.status === 'ATIVO'"
